@@ -4,47 +4,56 @@
  const btnAdicionar = document.querySelector('#btn-adicionar');
  const btnSubtrair = document.querySelector('#btn-subtrair');
 
- btnAdicionar.onclick = function() {
-    contador++; // Incrementa na variável
-    valorDisplay.innerText = contador; // Atualiza o valor em tela
+ function atualizarDisplayContador () {
+   valorDisplay.innerText = contador;
+   if (contador < 0) {
+      valorDisplay.style.color = 'red';
+   } else {
+      valorDisplay.style.color = 'green';
+   }
  }
 
- btnSubtrair.onclick = function() {
-    contador--; //Decrementa a variável
-    valorDisplay.innerText = contador; // Atualiza o valor em tela
- }
+ btnAdicionar.addEventListener('click', function (){
+   contador++;
+   atualizarDisplayContador();
+ });
 
- const inputNome = document.querySelector('#nome');
- const btnEnviar = document.querySelector('#btn-enviar');
- const feedback = document.querySelector('#feedback-msg');
+ btnSubtrair.addEventListener('click', function(){
+   contador--;
+   atualizarDisplayContador();
+ })
 
- btnEnviar.onclick = function(event) {
-    event.preventDefault(); // IMPORTANTE: Impede o recarregamento da página
+ atualizarDisplayContador(); // Chama a função na inicialização
 
-    const nomeDigitado = inputNome.value; // value é para pegar o valor do input
-    
-    if (nomeDigitado === '') {
-        feedback.innerText =  'Erro! O campo nome não pode estar vazio!';
-        feedback.style.color = 'red'; // Trocando a cor
-    } else {
-        feedback.innerText = 'Formulário enviado com sucesso!';
-        feedback.style.color = 'green';
-    }
- }
+// FORMULARIO
+const form = document.querySelector('#cadastroForm');
+const nomeCompleto = document.querySelector('#nomeCompleto');
+const listaUsuarios = document.querySelector('#lista-usuarios');
 
-
- function validarFormulario() {
-   const nomeCompleto = document.getElementById('nomeCompleto');
+form.addEventListener('submit', function(event){
+   event.preventDefault(); // Evita o envio padrão de formulário recarregando a página  
    const email = document.getElementById('email');
    const senha = document.getElementById('senha');
    const dataNascimento = document.querySelector('#dataNascimento'); // Para mostar que com query selector também está correto
    const termos = document.getElementById('termos');
    const mensagem = document.getElementById('mensagem');
 
+   nomeCompleto.addEventListener('input', function(){
+      if (nomeCompleto.value.trim() === '') {
+         nomeCompleto.classList.add('input-error');
+         nomeCompleto.classList.remove('input-success');
+      } else {
+         nomeCompleto.classList.add('input-success');
+         nomeCompleto.classList.remove('input-error');
+      }
+   });
+
    mensagem.textContent = ''; // Limpa a mensagem anterior
    mensagem.style.color = 'red'; // Cor padrão para erros
+
+   const nomeDigitado = nomeCompleto.value;
    
-   if (nomeCompleto.value.trim() === '') {
+   if (nomeDigitado.trim() === '') {
       mensagem.textContent = 'O campo nome completo não pode estar vazio!';
       return;
    }
@@ -71,5 +80,37 @@
 
    mensagem.textContent = 'Cadastro enviado com sucesso!';
    mensagem.style.color = 'green';
+   // 1- Criar o LI
+   const novoLista = document.createElement('li');
 
- }
+   // 2- Configurar o LI
+   novoLista.textContent = `Nome: ${nomeDigitado}`;
+
+   // 3- Anexar o LI ao elemento pai UL
+   listaUsuarios.appendChild(novoLista);
+
+   // Limpa o campo após o envio
+   nomeCompleto.value = '';
+   nomeCompleto.classList.remove('input-success') // Reseta a classe
+})
+
+
+
+
+
+
+
+
+
+
+//  F {
+//    const nomeCompleto = document.getElementById('nomeCompleto');
+//    const email = document.getElementById('email');
+//    const senha = document.getElementById('senha');
+//    const dataNascimento = document.querySelector('#dataNascimento'); // Para mostar que com query selector também está correto
+//    const termos = document.getElementById('termos');
+//    const mensagem = document.getElementById('mensagem');
+
+
+
+//  }
